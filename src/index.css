@@ -1,0 +1,400 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --font-sans: "Outfit", "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
+  --font-display: "Sora", "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
+  --bg: #f5f7fb;
+  --bg-2: #eef2f7;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-3: #e2e8f0;
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --surface-glass-strong: rgba(255, 255, 255, 0.88);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-faint: #94a3b8;
+  --border: #e2e8f0;
+  --border-glow: rgba(249, 115, 22, 0.35);
+  --accent: #f97316;
+  --accent-strong: #ea580c;
+  --accent-soft: rgba(249, 115, 22, 0.18);
+  --accent-glow: rgba(249, 115, 22, 0.25);
+  --accent-2: #0ea5e9;
+  --success: #16a34a;
+  --warning: #f97316;
+  --danger: #ef4444;
+  --ring: rgba(15, 23, 42, 0.12);
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 4px 24px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 12px 48px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.16);
+  --shadow-accent: 0 8px 32px rgba(249, 115, 22, 0.2);
+  --shadow-accent-lg: 0 16px 48px rgba(249, 115, 22, 0.3);
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+  --bg-pattern:
+    radial-gradient(1200px 800px at 8% -10%, rgba(148, 163, 184, 0.18) 0%, transparent 60%),
+    radial-gradient(900px 700px at 100% -10%, rgba(251, 146, 60, 0.12) 0%, transparent 55%);
+  --gradient-accent: linear-gradient(135deg, #f97316, #f59e0b, #ef4444);
+  --gradient-accent-subtle: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(245, 158, 11, 0.05));
+  --glass-blur: 16px;
+  --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0a0e14;
+  --bg-2: #10151d;
+  --surface: #131a24;
+  --surface-2: #182131;
+  --surface-3: #1e2d42;
+  --surface-glass: rgba(16, 24, 36, 0.72);
+  --surface-glass-strong: rgba(16, 24, 36, 0.88);
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+  --border: #1e3048;
+  --border-glow: rgba(249, 115, 22, 0.3);
+  --accent: #f97316;
+  --accent-strong: #fb923c;
+  --accent-soft: rgba(249, 115, 22, 0.2);
+  --accent-glow: rgba(249, 115, 22, 0.2);
+  --accent-2: #38bdf8;
+  --ring: rgba(248, 250, 252, 0.18);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 48px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.5);
+  --shadow-accent: 0 8px 32px rgba(249, 115, 22, 0.15);
+  --shadow-accent-lg: 0 16px 48px rgba(249, 115, 22, 0.25);
+  --scrollbar-thumb: #334155;
+  --scrollbar-thumb-hover: #475569;
+  --bg-pattern:
+    radial-gradient(1200px 800px at 8% -10%, rgba(56, 189, 248, 0.06) 0%, transparent 55%),
+    radial-gradient(900px 700px at 100% -10%, rgba(251, 146, 60, 0.1) 0%, transparent 55%);
+  --gradient-accent: linear-gradient(135deg, #fb923c, #f97316, #ef4444);
+  --gradient-accent-subtle: linear-gradient(135deg, rgba(249, 115, 22, 0.15), rgba(245, 158, 11, 0.05));
+}
+
+/* ── Keyframe Animations ────────────────────────────────── */
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-8px) rotate(1deg); }
+  66% { transform: translateY(-4px) rotate(-1deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50% { box-shadow: 0 0 20px 4px var(--accent-glow); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes ken-burns-1 {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.15) translate(-2%, -1%); }
+}
+
+@keyframes ken-burns-2 {
+  0% { transform: scale(1.05) translate(-1%, 0); }
+  100% { transform: scale(1.2) translate(1%, -2%); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); opacity: 1; }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes text-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0% 0 0); }
+}
+
+@keyframes border-glow-pulse {
+  0%, 100% { border-color: var(--border); }
+  50% { border-color: var(--border-glow); }
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ── Base styles ────────────────────────────────── */
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--text);
+    background-color: var(--bg);
+    background-image: var(--bg-pattern);
+    background-attachment: fixed;
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button, input, textarea, select {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+/* ── Utility Classes ────────────────────────────────── */
+
+.glass-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--border);
+}
+
+.glass-card-strong {
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+}
+
+.gradient-text {
+  background: var(--gradient-accent);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 4s ease infinite;
+}
+
+.glow-border {
+  border: 1px solid var(--border);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glow-border:hover {
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-accent);
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-3) 25%,
+    var(--surface-2) 50%,
+    var(--surface-3) 75%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.8s ease infinite;
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.animate-gradient-bg {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s var(--transition-spring) both;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s var(--transition-spring) both;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.5s var(--transition-spring) both;
+}
+
+/* Stagger delays */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+
+/* Card 3D hover tilt */
+.card-hover-lift {
+  transition: transform 0.35s var(--transition-spring), box-shadow 0.35s ease;
+}
+.card-hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-hover-glow {
+  transition: transform 0.35s var(--transition-spring), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.card-hover-glow:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-accent);
+  border-color: var(--border-glow);
+}
+
+/* Button glow */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-glow:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-accent);
+}
+.btn-glow:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+/* Input focus glow */
+.input-glow {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.input-glow:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-sm);
+}
+
+/* ── Selection ────────────────────────────────── */
+
+::selection {
+  background: rgba(249, 115, 22, 0.25);
+  color: var(--text);
+}
+
+/* ── Scrollbar ────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ── React Datepicker Overrides ────────────────────── */
+
+.react-datepicker {
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  font-family: var(--font-sans) !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  box-shadow: var(--shadow-md) !important;
+  overflow: hidden;
+}
+.react-datepicker__header {
+  background: var(--surface-2) !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 16px 16px 0 0 !important;
+}
+.react-datepicker__current-month {
+  color: var(--text) !important;
+  font-weight: 600 !important;
+}
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background: var(--accent) !important;
+  color: #0f172a !important;
+  border-radius: 8px !important;
+}
+.react-datepicker__day:hover {
+  background: var(--accent-soft) !important;
+  border-radius: 8px !important;
+}
+.react-datepicker__day--disabled {
+  color: var(--text-faint) !important;
+}
+
+/* ── Custom Toast Styles ────────────────────────────── */
+
+.custom-toast {
+  font-family: var(--font-sans) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  border-radius: 16px !important;
+  padding: 12px 20px !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-md) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
