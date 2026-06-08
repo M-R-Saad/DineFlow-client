@@ -3,11 +3,14 @@ import OrderStatusBadge from "./OrderStatusBadge";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { formatDate } from "../../utils/formatDate";
 
-export default function OrderCard({ order }) {
+export default function OrderCard({ order, onClick }) {
   const isActive = ["pending", "confirmed", "preparing", "ready", "out_for_delivery"].includes(order.status);
 
   return (
-    <div className="group bg-[color:var(--surface)] rounded-2xl border border-[color:var(--border)] shadow-[var(--shadow-xs)] p-5 card-hover-glow relative overflow-hidden">
+    <div
+      onClick={onClick}
+      className="group bg-[color:var(--surface)] rounded-2xl border border-[color:var(--border)] shadow-[var(--shadow-xs)] p-5 card-hover-glow relative overflow-hidden cursor-pointer"
+    >
       {/* Accent top line for active orders */}
       {isActive && (
         <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[color:var(--accent)] via-amber-400 to-[color:var(--accent)] animate-gradient-bg bg-[length:200%_100%]" />
@@ -57,7 +60,7 @@ export default function OrderCard({ order }) {
             {formatCurrency(order.finalAmount)}
           </p>
         </div>
-        <div className="flex items-center gap-1 text-xs text-[color:var(--text-muted)] group-hover:text-[color:var(--accent)] transition-colors duration-200">
+        <div className="flex items-center gap-1 text-xs font-medium text-[color:var(--text-muted)] group-hover:text-[color:var(--accent)] transition-colors duration-200">
           Details
           <FiChevronRight
             size={12}

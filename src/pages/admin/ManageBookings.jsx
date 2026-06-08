@@ -77,14 +77,14 @@ export default function ManageBookings() {
               onClick={() => { setStatusFilter(s); setPage(1); }}
               className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 capitalize border ${
                 statusFilter === s
-                  ? "text-slate-950 border-transparent shadow-[var(--shadow-accent)]"
+                  ? "text-[color:var(--accent)] border-[color:var(--accent)] bg-[color:var(--accent-soft)] shadow-[var(--shadow-accent)] font-semibold"
                   : "bg-[color:var(--surface)] text-[color:var(--text-muted)] border-[color:var(--border)] hover:border-[color:var(--accent)] hover:text-[color:var(--text)]"
               }`}
             >
               {statusFilter === s && (
                 <motion.div
                   layoutId="booking-filter-active"
-                  className="absolute inset-0 rounded-full bg-[color:var(--accent)]"
+                  className="absolute inset-0 rounded-full bg-[color:var(--accent-soft)] border border-[color:var(--accent)]"
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   style={{ zIndex: -1 }}
                 />

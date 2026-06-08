@@ -13,7 +13,7 @@ export default function TestimonialSlider() {
 
   const scrollRef = useRef(null);
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+  const isInView = useInView(sectionRef, { margin: "-80px" });
 
   const scroll = (dir) => {
     if (scrollRef.current) {

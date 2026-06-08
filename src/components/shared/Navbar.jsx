@@ -69,14 +69,18 @@ export default function Navbar() {
           {/* Logo */}
           <Link
             to="/"
-            className="group text-xl md:text-2xl font-bold tracking-tight font-[var(--font-display)]"
+            className="group flex items-center gap-1.5"
           >
-            <span className="text-[color:var(--accent)] transition-all duration-300 group-hover:drop-shadow-[0_0_8px_var(--accent-glow)]">
-              Dine
-            </span>
-            <span className="text-[color:var(--text)] transition-colors duration-300">
-              Flow
-            </span>
+            <img
+              src="/df_logo_bg_removed.png"
+              alt="DineFlow logo"
+              className="h-11 w-auto transition-transform duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_0_8px_var(--accent-glow)]"
+            />
+            <img
+              src="/df_name_bg_removed.png"
+              alt="DineFlow"
+              className="h-9 -ml-2 w-auto transition-transform duration-300 group-hover:scale-[1.02]"
+            />
           </Link>
 
           {/* Desktop nav links */}

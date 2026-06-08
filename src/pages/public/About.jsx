@@ -5,9 +5,9 @@ import { motion, useInView } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
 
 const TEAM = [
-  { name: "Arif Hossain", role: "Head Chef", emoji: "👨‍🍳" },
-  { name: "Nadia Islam", role: "Pastry Chef", emoji: "👩‍🍳" },
-  { name: "Rakib Uddin", role: "Restaurant Manager", emoji: "🧑‍💼" },
+  { name: "Arif Hossain", role: "Head Chef", emoji: "👨‍🍳", image: "/head_chef.jpg" },
+  { name: "Nadia Islam", role: "Pastry Chef", emoji: "👩‍🍳", image: "/pastry_chef.jpg" },
+  { name: "Kamal Ahmed", role: "Restaurant Manager", emoji: "🧑‍💼", image: "/manager.jpg" },
 ];
 
 const STATS = [
@@ -154,15 +154,19 @@ export default function About() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
                 whileHover={{ y: -6, transition: { duration: 0.3 } }}
-                className="bg-[color:var(--surface)] rounded-2xl p-8 text-center shadow-[var(--shadow-xs)] border border-[color:var(--border)] hover:shadow-[var(--shadow-md)] hover:border-[color:var(--border-glow)] transition-all duration-300 group"
+                className="bg-[color:var(--surface)] rounded-2xl p-10 text-center shadow-[var(--shadow-xs)] border border-[color:var(--border)] hover:shadow-[var(--shadow-md)] hover:border-[color:var(--border-glow)] transition-all duration-300 group"
               >
-                <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[color:var(--accent-soft)] to-[color:var(--surface-2)] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform duration-300 shadow-[var(--shadow-xs)]">
-                  {member.emoji}
+                <div className="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-[color:var(--accent-soft)] to-[color:var(--surface-2)] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform duration-300 shadow-[var(--shadow-xs)] overflow-hidden border-4 border-[color:var(--surface)] ring-2 ring-[color:var(--border)]">
+                  {member.image ? (
+                    <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
+                  ) : (
+                    member.emoji
+                  )}
                 </div>
-                <p className="font-semibold text-[color:var(--text)] text-base">
+                <p className="font-bold text-[color:var(--text)] text-lg">
                   {member.name}
                 </p>
-                <p className="text-sm text-[color:var(--accent)] mt-0.5 font-medium">
+                <p className="text-sm text-[color:var(--accent)] mt-1 font-medium">
                   {member.role}
                 </p>
               </motion.div>

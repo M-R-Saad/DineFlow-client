@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -5,6 +6,7 @@ import { FiPackage } from "react-icons/fi";
 import { motion } from "framer-motion";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import OrderCard from "../../components/order/OrderCard";
+import OrderDetailModal from "../../components/order/OrderDetailModal";
 import Loader from "../../components/shared/Loader";
 
 const containerVariants = {
@@ -23,6 +25,7 @@ const itemVariants = {
 
 export default function MyOrders() {
   const axiosSecure = useAxiosSecure();
+  const [selectedOrder, setSelectedOrder] = useState(null);
 
   const { data: orders, isLoading } = useQuery({
     queryKey: ["myOrders"],
@@ -67,12 +70,23 @@ export default function MyOrders() {
           >
             {orders.map((order) => (
               <motion.div key={order._id} variants={itemVariants}>
-                <OrderCard order={order} />
+                <OrderCard
+                  order={order}
+                  onClick={() => setSelectedOrder(order)}
+                />
               </motion.div>
             ))}
           </motion.div>
         )}
       </div>
+
+      {/* Order Detail Modal */}
+      {selectedOrder && (
+        <OrderDetailModal
+          order={selectedOrder}
+          onClose={() => setSelectedOrder(null)}
+        />
+      )}
     </>
   );
 }

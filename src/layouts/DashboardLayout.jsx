@@ -37,8 +37,16 @@ export default function DashboardLayout() {
       {/* Logo */}
       <div className="px-5 py-5 border-b border-[color:var(--border)]">
         <div className="flex items-center gap-2">
-          <span className="text-xl font-bold text-[color:var(--accent)] font-[var(--font-display)]">Dine</span>
-          <span className="text-xl font-bold text-[color:var(--text)] font-[var(--font-display)]">Flow</span>
+          <img
+            src="/df_logo_bg_removed.png"
+            alt="DineFlow logo"
+            className="h-10 -ml-3 w-auto"
+          />
+          <img
+            src="/df_name_bg_removed.png"
+            alt="DineFlow"
+            className="h-7 -ml-3 w-auto"
+          />
           <span className="text-[10px] text-[color:var(--accent)] bg-[color:var(--accent-soft)] px-2 py-0.5 rounded-full font-semibold border border-[color:var(--accent)]/30">
             Admin
           </span>

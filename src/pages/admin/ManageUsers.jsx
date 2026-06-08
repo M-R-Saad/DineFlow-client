@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Helmet } from "react-helmet-async";
 import toast from "react-hot-toast";
 import { FiSearch, FiShield, FiUserX, FiUserCheck, FiUsers } from "react-icons/fi";
 import { MdAdminPanelSettings } from "react-icons/md";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import useAuth from "../../hooks/useAuth";
+import ConfirmModal from "../../components/shared/ConfirmModal";
 import { formatDate } from "../../utils/formatDate";
 
 const ROLE_STYLES = {
@@ -17,12 +18,67 @@ const ROLE_STYLES = {
 
 const ROLE_OPTIONS = ["customer", "staff", "admin"];
 
+// Click-to-toggle role dropdown
+function RoleDropdown({ userId, currentRole, onChangeRole }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const handler = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        title="Change role"
+        onClick={() => setOpen(!open)}
+        className={`p-1.5 rounded-lg transition-all duration-200 ${
+          open
+            ? "text-[color:var(--accent)] bg-[color:var(--accent-soft)]"
+            : "text-[color:var(--text-faint)] hover:text-[color:var(--accent)] hover:bg-[color:var(--accent-soft)]"
+        }`}
+      >
+        <MdAdminPanelSettings size={16} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: -4 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: -4 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
+            className="absolute right-0 top-9 bg-[color:var(--surface)] border border-[color:var(--border)] rounded-xl shadow-[var(--shadow-lg)] py-1 z-20 w-32 overflow-hidden"
+          >
+            {ROLE_OPTIONS.filter((r) => r !== currentRole).map((r) => (
+              <button
+                key={r}
+                onClick={() => {
+                  setOpen(false);
+                  onChangeRole(userId, r);
+                }}
+                className="block w-full text-left px-3.5 py-2 text-xs text-[color:var(--text-muted)] hover:bg-[color:var(--surface-2)] hover:text-[color:var(--text)] capitalize transition-colors duration-150"
+              >
+                Make {r}
+              </button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export default function ManageUsers() {
   const axiosSecure = useAxiosSecure();
   const queryClient = useQueryClient();
   const { user: currentUser } = useAuth();
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState("all");
+  const [confirmAction, setConfirmAction] = useState(null);
 
   const { data: users, isLoading } = useQuery({
     queryKey: ["allUsers"],
@@ -48,16 +104,36 @@ export default function ManageUsers() {
   });
 
   const handleRoleChange = (id, role) => {
-    if (window.confirm(`Change this user's role to "${role}"?`)) {
-      updateRole({ id, role });
-    }
+    setConfirmAction({
+      title: "Change Role",
+      message: `Are you sure you want to change this user's role to "${role}"?`,
+      confirmLabel: `Make ${role}`,
+      confirmStyle: "bg-[color:var(--accent)] hover:bg-[color:var(--accent-strong)]",
+      onConfirm: () => {
+        updateRole({ id, role });
+        setConfirmAction(null);
+      },
+    });
   };
 
   const handleStatusToggle = (user) => {
     const action = user.isActive ? "deactivate" : "activate";
-    if (window.confirm(`Are you sure you want to ${action} this user?`)) {
-      updateStatus({ id: user._id, isActive: !user.isActive });
-    }
+    setConfirmAction({
+      title: user.isActive ? "Deactivate User" : "Activate User",
+      message: `Are you sure you want to ${action} ${user.name}? ${
+        user.isActive
+          ? "They will no longer be able to log in."
+          : "They will regain access to their account."
+      }`,
+      confirmLabel: user.isActive ? "Deactivate" : "Activate",
+      confirmStyle: user.isActive
+        ? "bg-red-500 hover:bg-red-600"
+        : "bg-emerald-500 hover:bg-emerald-600",
+      onConfirm: () => {
+        updateStatus({ id: user._id, isActive: !user.isActive });
+        setConfirmAction(null);
+      },
+    });
   };
 
   const filtered = users?.filter((u) => {
@@ -100,14 +176,14 @@ export default function ManageUsers() {
               onClick={() => setRoleFilter(r)}
               className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 capitalize border ${
                 roleFilter === r
-                  ? "text-slate-950 border-transparent shadow-[var(--shadow-accent)]"
+                  ? "text-[color:var(--accent)] border-[color:var(--accent)] bg-[color:var(--accent-soft)] shadow-[var(--shadow-accent)] font-semibold"
                   : "bg-[color:var(--surface)] text-[color:var(--text-muted)] border-[color:var(--border)] hover:border-[color:var(--accent)] hover:text-[color:var(--text)]"
               }`}
             >
               {roleFilter === r && (
                 <motion.div
                   layoutId="user-filter-active"
-                  className="absolute inset-0 rounded-full bg-[color:var(--accent)]"
+                  className="absolute inset-0 rounded-full bg-[color:var(--accent-soft)] border border-[color:var(--accent)]"
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   style={{ zIndex: -1 }}
                 />
@@ -206,25 +282,11 @@ export default function ManageUsers() {
                         <div className="flex items-center justify-end gap-1.5">
                           {!isSelf && (
                             <>
-                              <div className="relative group">
-                                <button
-                                  title="Change role"
-                                  className="p-1.5 text-[color:var(--text-faint)] hover:text-[color:var(--accent)] hover:bg-[color:var(--accent-soft)] rounded-lg transition-all duration-200"
-                                >
-                                  <MdAdminPanelSettings size={16} />
-                                </button>
-                                <div className="absolute right-0 top-8 bg-[color:var(--surface)] border border-[color:var(--border)] rounded-xl shadow-[var(--shadow-md)] py-1 z-10 hidden group-hover:block w-28">
-                                  {ROLE_OPTIONS.filter((r) => r !== u.role).map((r) => (
-                                    <button
-                                      key={r}
-                                      onClick={() => handleRoleChange(u._id, r)}
-                                      className="block w-full text-left px-3 py-1.5 text-xs text-[color:var(--text-muted)] hover:bg-[color:var(--surface-2)] capitalize transition-colors duration-150"
-                                    >
-                                      Make {r}
-                                    </button>
-                                  ))}
-                                </div>
-                              </div>
+                              <RoleDropdown
+                                userId={u._id}
+                                currentRole={u.role}
+                                onChangeRole={handleRoleChange}
+                              />
                               <button
                                 onClick={() => handleStatusToggle(u)}
                                 title={u.isActive ? "Deactivate user" : "Activate user"}
@@ -247,6 +309,18 @@ export default function ManageUsers() {
             </tbody>
           </table>
         </motion.div>
+      )}
+
+      {/* Custom confirm modal */}
+      {confirmAction && (
+        <ConfirmModal
+          title={confirmAction.title}
+          message={confirmAction.message}
+          confirmLabel={confirmAction.confirmLabel}
+          confirmStyle={confirmAction.confirmStyle}
+          onConfirm={confirmAction.onConfirm}
+          onClose={() => setConfirmAction(null)}
+        />
       )}
     </>
   );

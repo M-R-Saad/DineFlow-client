@@ -32,13 +32,17 @@ export default function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             {/* Brand */}
             <div className="lg:col-span-1">
-              <Link to="/" className="inline-block group">
-                <h3 className="text-2xl font-bold font-[var(--font-display)] mb-3">
-                  <span className="text-[color:var(--accent)] transition-all duration-300 group-hover:drop-shadow-[0_0_8px_var(--accent-glow)]">
-                    Dine
-                  </span>
-                  <span className="text-[color:var(--text)]">Flow</span>
-                </h3>
+              <Link to="/" className="inline-flex items-center gap-2 group mb-3">
+                <img
+                  src="/df_logo_bg_removed.png"
+                  alt="DineFlow logo"
+                  className="h-11 -ml-3 w-auto transition-transform duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_0_8px_var(--accent-glow)]"
+                />
+                <img
+                  src="/df_name_bg_removed.png"
+                  alt="DineFlow"
+                  className="h-9 -ml-2 w-auto transition-transform duration-300 group-hover:scale-[1.02]"
+                />
               </Link>
               <p className="text-[color:var(--text-faint)] text-sm leading-relaxed mb-5">
                 A modern dining experience — great food, seamless service,

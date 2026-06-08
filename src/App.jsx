@@ -11,10 +11,11 @@ import ThemeToggle from "./components/shared/ThemeToggle";
 const queryClient = new QueryClient();
 
 export default function App() {
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState(() => localStorage.getItem("dineflow_theme") || "light");
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
+    localStorage.setItem("dineflow_theme", theme);
   }, [theme]);
 
   const handleToggleTheme = () => {

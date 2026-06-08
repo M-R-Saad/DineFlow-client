@@ -9,14 +9,16 @@ export default function Loader() {
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
-          className="w-12 h-12 rounded-full border-[3px] border-[color:var(--surface-3)] border-t-[color:var(--accent)]"
+          className="w-14 h-14 rounded-full border-[3px] border-[color:var(--surface-3)] border-t-[color:var(--accent)]"
         />
-        {/* Center glow */}
+        {/* Center logo */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <motion.div
-            animate={{ scale: [0.8, 1.1, 0.8], opacity: [0.4, 0.8, 0.4] }}
+          <motion.img
+            src="/df_logo_bg_removed.png"
+            alt="Loading"
+            animate={{ scale: [0.9, 1.05, 0.9], opacity: [0.6, 1, 0.6] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            className="w-3 h-3 rounded-full bg-[color:var(--accent)]"
+            className="w-7 h-7 object-contain"
           />
         </div>
       </div>

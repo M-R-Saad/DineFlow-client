@@ -31,10 +31,17 @@ export default function AuthLayout() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 text-center px-12"
         >
-          <Link to="/" className="inline-block mb-8">
-            <h1 className="text-5xl font-bold text-white tracking-tight font-[var(--font-display)]">
-              Dine<span className="text-white/80">Flow</span>
-            </h1>
+          <Link to="/" className="inline-flex items-center gap-3 mb-8">
+            <img
+              src="/df_logo_bg_removed.png"
+              alt="DineFlow logo"
+              className="h-20 -ml-3 w-auto drop-shadow-lg brightness-0 invert"
+            />
+            <img
+              src="/df_name_bg_removed.png"
+              alt="DineFlow"
+              className="h-13 -ml-5 w-auto drop-shadow-lg brightness-0 invert"
+            />
           </Link>
           <p className="text-white/70 text-lg leading-relaxed max-w-sm mx-auto mb-8">
             Great food, seamless experience. Your next unforgettable meal starts here.
@@ -69,11 +76,17 @@ export default function AuthLayout() {
           className="w-full max-w-md"
         >
           {/* Mobile logo */}
-          <Link to="/" className="lg:hidden inline-block mb-6">
-            <span className="text-2xl font-bold font-[var(--font-display)]">
-              <span className="text-[color:var(--accent)]">Dine</span>
-              <span className="text-[color:var(--text)]">Flow</span>
-            </span>
+          <Link to="/" className="lg:hidden inline-flex items-center gap-2 mb-6">
+            <img
+              src="/df_logo_bg_removed.png"
+              alt="DineFlow logo"
+              className="h-9 w-auto"
+            />
+            <img
+              src="/df_name_bg_removed.png"
+              alt="DineFlow"
+              className="h-7 w-auto"
+            />
           </Link>
 
           <div className="bg-[color:var(--surface)] rounded-2xl border border-[color:var(--border)] shadow-[var(--shadow-lg)] p-8 relative overflow-hidden">
